@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SATSET · Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="assets/logo.png">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- HALAMAN MASUK / DAFTAR -->
+  <section id="login-view" class="auth" style="display:none;">
+    <div class="brand">
+      <div class="logo big">
+        <img data-logo alt="Logo SATSET">
+        <span>SATSET</span>
+      </div>
+      <h1>Kuliah beres, <span>tanpa ribet.</span></h1>
+      <p>Smart Assist for Task, Schedules, and Efficient Tracking.</p>
+      <div class="stick s1">📅 Jadwal</div>
+      <div class="stick s2">⏰ Deadline</div>
+      <div class="stick s3">🤖 AI Rangkum</div>
+    </div>
+
+    <form id="login-form" class="card login">
+      <h2>Masuk dulu, yuk</h2>
+      <p id="login-msg" class="err" style="display:none;"></p>
+      <label>Email
+        <input id="login-email" type="email" name="email" required placeholder="kamu@kampus.ac.id" value="mahasiswa@kampus.ac.id">
+      </label>
+      <label>Password
+        <input id="login-password" type="password" name="password" minlength="6" required placeholder="Minimal 6 karakter">
+      </label>
+      <div class="row">
+        <button type="submit" class="btn" id="btn-masuk">Masuk</button>
+        <button type="button" class="btn ghost" id="btn-daftar">Daftar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- DASHBOARD UTAMA -->
+  <div id="app-view" class="shell">
+    <input class="sr" type="radio" name="tab" id="t-jadwal" checked>
+    <input class="sr" type="radio" name="tab" id="t-tugas">
+    <input class="sr" type="radio" name="tab" id="t-kalender">
+    <input class="sr" type="radio" name="tab" id="t-ai">
+    <input class="sr" type="radio" name="tab" id="t-set">
+
+    <header class="topbar">
+      <div class="logo">
+        <img data-logo alt="Logo SATSET">
+        <span>SATSET</span>
+      </div>
+      <label for="t-set" aria-label="Buka setelan akun"><i id="user-avatar-top">M</i></label>
+    </header>
+
+    <aside class="side">
+      <div class="logo">
+        <img data-logo alt="Logo SATSET">
+        <span>SATSET</span>
+      </div>
+
+      <nav class="nv">
+        <label for="t-jadwal" class="n-jadwal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Jadwal</span>
+        </label>
+        <label for="t-tugas" class="n-tugas">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>
+          <span>Tugas</span>
+        </label>
+        <label for="t-kalender" class="n-kalender">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+          <span>Kalender</span>
+        </label>
+        <label for="t-ai" class="n-ai">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>
+          <span>AI Agent</span>
+        </label>
+        <label for="t-set" class="n-set">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          <span>Setelan</span>
+        </label>
+      </nav>
+
+      <div class="me">
+        <i id="user-avatar">M</i>
+        <span id="active-user-side">mahasiswa@kampus.ac.id</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="hero">
+        <h1><b id="greet">Halo!</b> <span id="hero-task-count">2 tugas</span> lagi nunggu kamu.</h1>
+        <div class="chips">
+          <span id="chip-today">📆 Hari ini</span>
+          <span id="chip-kelas">📚 3 kelas</span>
+          <span id="chip-deadline">⏰ Deadline terdekat: 2026-11-25</span>
+        </div>
+      </header>
+
+      <div class="p p-jadwal">
+        <details class="add">
+          <summary><span class="plus" aria-hidden="true">+</span>Tambah kelas</summary>
+          <form id="form-jadwal">
+            <label class="field-group c4">
+              <span>Mata Kuliah</span>
+              <input name="matkul" placeholder="Contoh: Basis Data" required>
+            </label>
+            <label class="field-group c2">
+              <span>Hari</span>
+              <select name="hari">
+                <option>Senin</option>
+                <option>Selasa</option>
+                <option>Rabu</option>
+                <option>Kamis</option>
+                <option>Jumat</option>
+                <option>Sabtu</option>
+              </select>
+            </label>
+            <label class="field-group c2 half">
+              <span>Jam Mulai</span>
+              <input type="time" name="jam_mulai" value="08:00" required>
+            </label>
+            <label class="field-group c2 half">
+              <span>Jam Selesai</span>
+              <input type="time" name="jam_selesai" value="09:40" required>
+            </label>
+            <label class="field-group c2">
+              <span>Ruang</span>
+              <input name="ruang" placeholder="Contoh: Lab 3">
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn">Simpan Kelas</button>
+            </div>
+          </form>
+        </details>
+        <div class="grid" id="list-jadwal"></div>
+      </div>
+
+      <div class="p p-tugas">
+        <details class="add">
+          <summary><span class="plus" aria-hidden="true">+</span>Tambah tugas</summary>
+          <form id="form-tugas">
+            <label class="field-group c6">
+              <span>Judul Tugas</span>
+              <input name="judul" placeholder="Judul tugas" required>
+            </label>
+            <label class="field-group c4">
+              <span>Mata Kuliah</span>
+              <input name="matkul" placeholder="Mata kuliah" required>
+            </label>
+            <label class="field-group c2">
+              <span>Deadline</span>
+              <input type="date" name="deadline" required>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn">Simpan Tugas</button>
+            </div>
+          </form>
+        </details>
+        <div class="grid" id="list-tugas"></div>
+      </div>
+
+      <div class="p p-kalender">
+        <div class="calnav">
+          <button type="button" class="btn ghost sm" id="prev-month">←</button>
+          <h2 id="cal-title">November 2026</h2>
+          <button type="button" class="btn ghost sm" id="next-month">→</button>
+        </div>
+        <div class="cal" id="cal-grid"></div>
+        <details class="add">
+          <summary><span class="plus" aria-hidden="true">+</span>⭐ Tandai hari penting</summary>
+          <form id="form-penting">
+            <label class="field-group c4">
+              <span>Agenda / Hari Penting</span>
+              <input name="judul" placeholder="Misal: UTS Kalkulus" required>
+            </label>
+            <label class="field-group c2">
+              <span>Tanggal</span>
+              <input type="date" name="tanggal" required>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn">Tandai</button>
+            </div>
+          </form>
+        </details>
+        <div class="grid" id="list-penting"></div>
+      </div>
+
+      <div class="p p-set">
+        <h2>Pengaturan</h2>
+        <div class="card set">
+          <h3>Tampilan</h3>
+          <div class="seg">
+            <button type="button" class="btn" id="btn-light">☀️ Terang</button>
+            <button type="button" class="btn ghost" id="btn-dark">🌙 Gelap</button>
+          </div>
+        </div>
+        <div class="card set">
+          <h3>Akun</h3>
+          <div class="acc">
+            <i id="acc-main-avatar">M</i>
+            <b id="acc-main-email">mahasiswa@kampus.ac.id</b>
+            <em id="acc-main-status">Aktif</em>
+          </div>
+          <div class="acc">
+            <i>T</i>
+            <b>teman@kampus.ac.id</b>
+            <button type="button" class="btn sm" id="btn-switch-acc">Pindah</button>
+          </div>
+          <div class="seg">
+            <button type="button" class="btn ghost" id="btn-add-acc">+ Tambah akun</button>
+            <button type="button" class="btn" id="btn-logout">Keluar</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="aipane card">
+      <h2>🤖 AI Agent</h2>
+      <p class="sub">Kirim dokumen atau foto, AI bantu merangkum.</p>
+      <form class="aiform" id="form-ai">
+        <label class="drop">
+          📎 Pilih PDF, foto, atau .txt
+          <input type="file" id="ai-file" name="berkas" accept="application/pdf,image/*,.txt">
+        </label>
+        <textarea id="ai-prompt" name="pesan" rows="3" placeholder="Opsional: Rangkum jadi 5 poin…"></textarea>
+        <button type="submit" class="btn">Rangkum ⚡</button>
+      </form>
+      <div class="ai-out" id="ai-output"></div>
+    </aside>
+
+    <nav class="bar nv">
+      <label for="t-jadwal" class="n-jadwal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>Jadwal</span>
+      </label>
+      <label for="t-tugas" class="n-tugas">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>
+        <span>Tugas</span>
+      </label>
+      <label for="t-kalender" class="n-kalender">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        <span>Kalender</span>
+      </label>
+      <label for="t-ai" class="n-ai">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 17v4M17 19h4"/></svg>
+        <span>AI Agent</span>
+      </label>
+      <label for="t-set" class="n-set">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        <span>Setelan</span>
+      </label>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
