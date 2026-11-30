@@ -7,9 +7,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="assets/logo.png">
 
+  <script>
+    // Terapkan tema tersimpan lebih awal supaya tidak berkedip saat refresh
+    try {
+      var tema = localStorage.getItem('satset-theme');
+      if (tema === 'dark' || tema === 'light') document.documentElement.setAttribute('data-theme', tema);
+    } catch (e) {}
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+  <div id="boot" class="boot">Memuat SATSET…</div>
 
   <!-- HALAMAN MASUK / DAFTAR -->
   <section id="login-view" class="auth" style="display:none;">
@@ -18,7 +27,7 @@
         <img data-logo alt="Logo SATSET">
         <span>SATSET</span>
       </div>
-      <h1>Kuliah beres, <span>tanpa ribet.</span></h1>
+      <h1>Tugas banyak? <span>Satsetin aja!</span></h1>
       <p>Smart Assist for Task, Schedules, and Efficient Tracking.</p>
       <div class="stick s1">📅 Jadwal</div>
       <div class="stick s2">⏰ Deadline</div>
@@ -26,10 +35,10 @@
     </div>
 
     <form id="login-form" class="card login">
-      <h2>Masuk dulu, yuk</h2>
+      <h2>Masuk atau daftar</h2>
       <p id="login-msg" class="err" style="display:none;"></p>
       <label>Email
-        <input id="login-email" type="email" name="email" required placeholder="kamu@kampus.ac.id" value="mahasiswa@kampus.ac.id">
+        <input id="login-email" type="email" name="email" required placeholder="kamu@kampus.ac.id">
       </label>
       <label>Password
         <input id="login-password" type="password" name="password" minlength="6" required placeholder="Minimal 6 karakter">
@@ -42,7 +51,7 @@
   </section>
 
   <!-- DASHBOARD UTAMA -->
-  <div id="app-view" class="shell">
+  <div id="app-view" class="shell" style="display:none;">
     <input class="sr" type="radio" name="tab" id="t-jadwal" checked>
     <input class="sr" type="radio" name="tab" id="t-tugas">
     <input class="sr" type="radio" name="tab" id="t-kalender">
@@ -88,7 +97,7 @@
 
       <div class="me">
         <i id="user-avatar">M</i>
-        <span id="active-user-side">mahasiswa@kampus.ac.id</span>
+        <span id="active-user-side">-</span>
       </div>
     </aside>
 
@@ -204,17 +213,25 @@
           <h3>Akun</h3>
           <div class="acc">
             <i id="acc-main-avatar">M</i>
-            <b id="acc-main-email">mahasiswa@kampus.ac.id</b>
-            <em id="acc-main-status">Aktif</em>
-          </div>
-          <div class="acc">
-            <i>T</i>
-            <b>teman@kampus.ac.id</b>
-            <button type="button" class="btn sm" id="btn-switch-acc">Pindah</button>
+            <b id="acc-main-email">-</b>
+            <em id="acc-main-status">Gratis</em>
           </div>
           <div class="seg">
-            <button type="button" class="btn ghost" id="btn-add-acc">+ Tambah akun</button>
             <button type="button" class="btn" id="btn-logout">Keluar</button>
+          </div>
+        </div>
+        <div class="card set">
+          <h3>⭐ Premium</h3>
+          <p class="note" id="prem-status">Paket Gratis</p>
+          <div class="seg">
+            <button type="button" class="btn" id="btn-premium">Upgrade Premium</button>
+          </div>
+        </div>
+        <div class="card set" id="card-admin" style="display:none;">
+          <h3>🛠️ Admin: Verifikasi Pembayaran</h3>
+          <div id="list-admin" class="admin-list"></div>
+          <div class="seg">
+            <button type="button" class="btn ghost sm" id="btn-admin-refresh">Muat ulang</button>
           </div>
         </div>
       </div>
@@ -223,13 +240,20 @@
     <aside class="aipane card">
       <h2>🤖 AI Agent</h2>
       <p class="sub">Kirim dokumen atau foto, AI bantu merangkum.</p>
+      <p class="note" id="ai-quota"></p>
+      <div class="ai-lock" id="ai-lock" style="display:none;">
+        <b>🔒 Jatah AI hari ini habis</b>
+        <span id="ai-lock-text"></span>
+        <button type="button" class="btn" id="btn-ai-upgrade">Upgrade Premium</button>
+      </div>
       <form class="aiform" id="form-ai">
         <label class="drop">
-          📎 Pilih PDF, foto, atau .txt
-          <input type="file" id="ai-file" name="berkas" accept="application/pdf,image/*,.txt">
+          📎 Pilih PDF, foto, atau .txt (maks. 3 MB)
+          <input type="file" id="ai-file" name="berkas" accept="application/pdf,image/png,image/jpeg,image/webp,text/plain,.txt">
         </label>
-        <textarea id="ai-prompt" name="pesan" rows="3" placeholder="Opsional: Rangkum jadi 5 poin…"></textarea>
+        <textarea id="ai-prompt" name="pesan" rows="3" maxlength="300" placeholder="Opsional: Rangkum jadi 5 poin…"></textarea>
         <button type="submit" class="btn">Rangkum ⚡</button>
+        <p class="note small">Jangan unggah dokumen pribadi atau rahasia. Isi dokumen diproses layanan AI Google, dan pada paket gratisnya bisa dipakai Google untuk memperbaiki produknya.</p>
       </form>
       <div class="ai-out" id="ai-output"></div>
     </aside>
@@ -258,8 +282,75 @@
     </nav>
   </div>
 
+  <dialog id="dlg-premium" class="card dlg">
+    <button type="button" class="dlg-x" id="dlg-close" aria-label="Tutup">✕</button>
+    <h2>⭐ SATSET Premium</h2>
+
+    <!-- Premium sedang aktif -->
+    <div id="prem-active" class="dlg-sec" hidden>
+      <p class="status-ok" id="prem-active-text"></p>
+      <button type="button" class="btn ghost" id="btn-extend">Perpanjang</button>
+    </div>
+
+    <!-- Menunggu verifikasi admin -->
+    <div id="prem-pending" class="dlg-sec" hidden>
+      <ol class="timeline">
+        <li class="done">Pembayaran terkirim</li>
+        <li class="now">Menunggu verifikasi admin</li>
+        <li>Premium aktif</li>
+      </ol>
+      <p class="note" id="prem-pending-text"></p>
+      <p class="note">Halaman ini diperbarui otomatis begitu pembayaranmu diverifikasi.</p>
+    </div>
+
+    <!-- Langkah 1: pilih paket -->
+    <div id="prem-plan" class="dlg-sec" hidden>
+      <p class="status-bad" id="prem-reject" hidden>Pembayaran sebelumnya ditolak. Pastikan nominal dan bukti sesuai, lalu coba lagi.</p>
+      <p class="step">Langkah 1 dari 3 · Pilih paket</p>
+      <ul class="benefit">
+        <li>Akses penuh AI Agent: rangkum PDF, foto, dan catatan kuliah</li>
+        <li>Jatah pemakaian AI lebih besar</li>
+        <li>Aktif otomatis setelah pembayaran diverifikasi</li>
+      </ul>
+      <div id="plan-list" class="plans"></div>
+      <button type="button" class="btn" id="btn-lanjut">Lanjut ke pembayaran</button>
+    </div>
+
+    <!-- Langkah 2: bayar dengan QR -->
+    <div id="prem-pay" class="dlg-sec" hidden>
+      <p class="step">Langkah 2 dari 3 · Bayar</p>
+      <div class="total">
+        <span id="pay-plan"></span>
+        <b id="pay-amount"></b>
+        <button type="button" class="btn ghost sm" id="btn-copy">Salin nominal</button>
+      </div>
+      <p class="note" id="pay-hint"></p>
+      <img id="qr-img" class="qr" alt="QR pembayaran">
+      <a id="qr-download" class="btn ghost sm" href="#" download>⬇ Unduh QR</a>
+      <p class="note">Pakai HP yang sama? Unduh QR, lalu pilih gambarnya dari galeri lewat menu Scan di aplikasi pembayaranmu.</p>
+      <button type="button" class="btn" id="btn-sudah">Sudah bayar? Unggah bukti</button>
+      <button type="button" class="btn ghost sm" id="btn-back-plan">← Ganti paket</button>
+    </div>
+
+    <!-- Langkah 3: unggah bukti -->
+    <div id="prem-proof" class="dlg-sec" hidden>
+      <p class="step">Langkah 3 dari 3 · Konfirmasi</p>
+      <p class="note">Unggah foto atau screenshot bukti pembayaran. Admin akan memeriksanya, lalu Premium aktif.</p>
+      <label class="drop">
+        📎 Pilih foto bukti bayar
+        <input type="file" id="pay-proof" accept="image/png,image/jpeg,image/webp">
+      </label>
+      <p class="note" id="proof-name"></p>
+      <button type="button" class="btn" id="btn-paid" disabled>Konfirmasi pembayaran</button>
+      <button type="button" class="btn ghost sm" id="btn-back-pay">← Kembali</button>
+    </div>
+  </dialog>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0"></script>
+  <script src="js/config.js"></script>
+  <script src="js/qris.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
