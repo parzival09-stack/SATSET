@@ -76,6 +76,7 @@ function shakeLogin() {
 function setBusy(busy) {
   $('btn-masuk').disabled = busy;
   $('btn-daftar').disabled = busy;
+  $('btn-google').disabled = busy;
 }
 function pesanError(err) {
   const m = String(err && err.message || '').toLowerCase();
@@ -85,6 +86,7 @@ function pesanError(err) {
   if (m.includes('rate limit')) return 'Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.';
   if (m.includes('not confirmed')) return 'Email belum dikonfirmasi.';
   if (m.includes('invalid') && m.includes('email')) return 'Format email tidak valid.';
+  if (m.includes('provider') && m.includes('not enabled')) return 'Login Google belum aktif.';
   if (m.includes('failed to fetch') || m.includes('network')) return 'Tidak bisa terhubung. Periksa koneksi internet.';
   return err.message || 'Terjadi kesalahan. Coba lagi.';
 }
@@ -173,6 +175,31 @@ $('btn-daftar').addEventListener('click', async () => {
   if (data.session) route(data.session, true);
   else showMsg('Akun dibuat. Cek email untuk konfirmasi, lalu tekan “Masuk”.');
 });
+
+// Masuk dengan Google (Supabase mengurus alihan ke Google lalu kembali ke halaman ini)
+$('btn-google').addEventListener('click', async () => {
+  setBusy(true);
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin + window.location.pathname }
+  });
+  // Jika berhasil, browser langsung pindah ke Google; tombol baru aktif lagi bila gagal
+  if (error) { setBusy(false); showMsg(pesanError(error)); shakeLogin(); }
+});
+
+// Jika pengguna menekan Back dari halaman Google, browser bisa memulihkan halaman ini
+// dari cache dengan tombol masih terkunci. Buka kuncinya supaya bisa dipakai lagi.
+window.addEventListener('pageshow', e => { if (e.persisted) setBusy(false); });
+
+// Jika login Google dibatalkan/ditolak, Google mengembalikan pesan lewat alamat halaman
+function bacaErrorOAuth() {
+  const gabung = window.location.hash.replace(/^#/, '') + '&' + window.location.search.replace(/^\?/, '');
+  const p = new URLSearchParams(gabung);
+  if (!p.get('error')) return '';
+  history.replaceState(null, '', window.location.pathname);
+  if (p.get('error') === 'access_denied') return 'Login dengan Google dibatalkan.';
+  return 'Login dengan Google gagal. Coba lagi, atau masuk dengan email dan password.';
+}
 
 $('btn-logout').addEventListener('click', async () => {
   await sb.auth.signOut();
@@ -859,9 +886,12 @@ async function ensureSupabase() {
   sb.auth.onAuthStateChange(event => {
     if (event === 'SIGNED_OUT') setTimeout(() => route(null), 0);
   });
+  const dariGoogle = /[?&#](code|access_token)=/.test(window.location.search + window.location.hash);
+  const errOAuth = bacaErrorOAuth();
   try {
     const { data } = await sb.auth.getSession();
-    await route(data.session);
+    await route(data.session, dariGoogle);
+    if (errOAuth && !data.session) showMsg(errOAuth);
   } catch (err) {
     showLogin();
     showMsg(pesanError(err));

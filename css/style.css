@@ -251,6 +251,32 @@ label {
 .row .btn {
   flex: 1;
 }
+.or {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--mute);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.or::before, .or::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--soft);
+  opacity: 0.6;
+}
+.legal {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--mute);
+}
+.legal a { color: inherit; font-weight: 700; text-decoration: underline; }
+.btn.google { width: 100%; }
+.btn.google svg { width: 1.15rem; height: 1.15rem; flex: none; }
 .err {
   background: #ffe1da;
   color: #06155c;

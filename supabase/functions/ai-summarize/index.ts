@@ -23,6 +23,8 @@ const MAX_PROMPT_CHARS = 300;
 const ALLOWED_MIME = ['application/pdf', 'image/png', 'image/jpeg', 'image/webp', 'text/plain'];
 const ORIGINS = [
   'https://parzival09-stack.github.io',
+  'https://satset-mhs.vercel.app',
+  'https://satset-mahasiswa.netlify.app',
   'http://127.0.0.1:5500',
   'http://localhost:5500',
 ];

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kebijakan Privasi · SATSET</title>
+  <meta name="robots" content="index,follow">
+  <style>
+    :root {
+      --bg: #f3f7ff;
+      --card: #ffffff;
+      --ink: #0b1a5c;
+      --text: #1d2a5a;
+      --mute: #5a6896;
+      --line: #c9d6f7;
+      --brand: #1f5bff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070f33;
+        --card: #0f1c5a;
+        --ink: #eaf0ff;
+        --text: #d6e0ff;
+        --mute: #9db2f0;
+        --line: #2b3f9a;
+        --brand: #6f9bff;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.65;
+      padding: 1.2rem;
+    }
+    main {
+      max-width: 760px;
+      margin: 1rem auto 2rem;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 1.6rem 1.4rem 1.8rem;
+    }
+    a { color: var(--brand); font-weight: 600; }
+    .back { display: inline-block; margin-bottom: 1rem; font-size: 0.95rem; }
+    h1 { margin: 0 0 0.2rem; color: var(--ink); font-size: 1.7rem; line-height: 1.2; }
+    h2 { margin: 1.6rem 0 0.4rem; color: var(--ink); font-size: 1.15rem; }
+    p, ul { margin: 0.5rem 0; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 0.3rem 0; }
+    .tgl { color: var(--mute); font-size: 0.9rem; margin: 0 0 1rem; }
+    .catatan {
+      border: 2px dashed var(--line);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      color: var(--mute);
+      font-size: 0.92rem;
+      margin-top: 1.6rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">&larr; Kembali ke SATSET</a>
+    <h1>Kebijakan Privasi SATSET</h1>
+    <p class="tgl">Terakhir diperbarui: 3 Desember 2026</p>
+
+    <p>
+      SATSET adalah proyek mahasiswa untuk pameran kewirausahaan. Aplikasi ini membantu mengatur jadwal kuliah,
+      tugas, dan hari penting, merangkum dokumen dengan AI, serta menyediakan langganan Premium. Halaman ini
+      menjelaskan data apa yang kami simpan dan untuk apa dipakai, dengan bahasa yang sederhana.
+    </p>
+
+    <h2>1. Data yang kami terima</h2>
+    <ul>
+      <li><strong>Akun.</strong> Alamat email dan password (disimpan terenkripsi oleh layanan autentikasi) jika kamu mendaftar dengan email.</li>
+      <li><strong>Masuk dengan Google.</strong> Kami menerima email, nama, dan foto profil publik dari akun Google-mu. Kami tidak menerima password Google-mu. SATSET hanya memakai email untuk mengenali akunmu.</li>
+      <li><strong>Data yang kamu isi sendiri.</strong> Jadwal kuliah, tugas, dan hari penting.</li>
+      <li><strong>Langganan Premium.</strong> Paket yang dipilih, nominal, status pembayaran, dan foto bukti bayar yang kamu unggah.</li>
+      <li><strong>Pemakaian AI.</strong> Jumlah permintaan AI per hari, untuk menghitung jatah harian.</li>
+    </ul>
+
+    <h2>2. Untuk apa data dipakai</h2>
+    <ul>
+      <li>Menampilkan jadwal, tugas, dan hari pentingmu setelah kamu masuk.</li>
+      <li>Memeriksa pembayaran dan mengaktifkan Premium. Pemeriksaan dilakukan manual oleh admin SATSET.</li>
+      <li>Membatasi jatah harian fitur AI.</li>
+    </ul>
+    <p>Kami tidak menjual datamu, tidak memasang iklan, dan tidak memakai datamu untuk melacak kamu.</p>
+
+    <h2>3. Fitur AI</h2>
+    <p>
+      Saat kamu memakai AI Agent, file atau teks yang kamu kirim diteruskan melalui server SATSET ke layanan AI Google
+      (Gemini) untuk dirangkum. SATSET tidak menyimpan isi dokumenmu maupun hasil ringkasannya di database.
+      Pada paket gratis layanan AI Google, isi permintaan dapat dipakai Google untuk memperbaiki produknya.
+      Karena itu, <strong>jangan mengunggah dokumen pribadi atau rahasia.</strong>
+    </p>
+
+    <h2>4. Pembayaran</h2>
+    <p>
+      Pembayaran dilakukan lewat QRIS di aplikasi pembayaranmu sendiri. SATSET tidak menerima atau menyimpan nomor
+      kartu, PIN, maupun saldo. Foto bukti bayar disimpan di penyimpanan privat dan hanya dipakai admin untuk
+      memverifikasi pembayaran.
+    </p>
+
+    <h2>5. Layanan pihak ketiga yang kami pakai</h2>
+    <ul>
+      <li><strong>Supabase</strong> untuk autentikasi, database, dan penyimpanan file.</li>
+      <li><strong>Vercel</strong> untuk menjalankan situs web ini.</li>
+      <li><strong>Google</strong> untuk fitur Masuk dengan Google dan fitur AI (Gemini).</li>
+    </ul>
+    <p>Masing-masing layanan punya kebijakan privasinya sendiri.</p>
+
+    <h2>6. Keamanan dan lama penyimpanan</h2>
+    <p>
+      Akses ke data jadwal, tugas, dan hari penting dibatasi per akun. Walau begitu, tidak ada sistem yang
+      sepenuhnya bebas risiko. Data disimpan selama akunmu ada, atau sampai kamu meminta penghapusan.
+    </p>
+
+    <h2>7. Hakmu</h2>
+    <p>
+      Kamu bisa meminta salinan atau penghapusan akun dan datamu dengan menghubungi kami lewat email di bawah.
+      Kami akan menanggapinya dalam waktu yang wajar.
+    </p>
+
+    <h2>8. Perubahan kebijakan</h2>
+    <p>Jika kebijakan ini berubah, tanggal pembaruan di bagian atas halaman akan ikut diperbarui.</p>
+
+    <h2>9. Kontak</h2>
+    <p>Pertanyaan soal privasi: <a href="mailto:farizhawari09@gmail.com">farizhawari09@gmail.com</a></p>
+
+    <p class="catatan">
+      SATSET adalah proyek mahasiswa untuk keperluan pembelajaran dan pameran, bukan layanan komersial berbadan hukum.
+    </p>
+  </main>
+</body>
+</html>
