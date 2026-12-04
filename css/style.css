@@ -1085,6 +1085,29 @@ label { grid-template-columns: minmax(0, 1fr); }
 .dlg[open] { display: grid; gap: 0.9rem; }
 .dlg::backdrop { background: rgba(4, 9, 34, 0.72); backdrop-filter: blur(3px); }
 .dlg h2 { margin: 0; padding-right: 2.2rem; }
+.ingat-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.ingat-list li {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--field);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+.ingat-list li b { color: var(--tx); overflow-wrap: anywhere; }
+.ingat-list li span { color: var(--mute); font-size: 0.88rem; overflow-wrap: anywhere; }
+.ingat-tag {
+  justify-self: start;
+  padding: 0.1rem 0.6rem;
+  font: 800 0.75rem 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--soft);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+.ingat-tag.hot { background: var(--coral); color: #ffffff; }
+.ingat-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.ingat-actions .btn { flex: 1 1 8rem; }
 .dlg-sec { display: grid; gap: 0.8rem; }
 .dlg-sec[hidden] { display: none; }
 .dlg-x {

@@ -146,6 +146,7 @@ async function enterApp(user, baru = false) {
   await loadAll();
   showApp();
   if (baru) toast(`Selamat datang, ${state.email.split('@')[0]}! 👋`);
+  setTimeout(() => cekPengingat(), 700); // tunggu animasi masuk selesai
 }
 
 loginForm.addEventListener('submit', async e => {
@@ -514,7 +515,7 @@ function renderPremium() {
     ? '⏳ Pembayaran sedang diverifikasi admin.'
     : aktif
       ? `Premium aktif sampai ${fmtTanggal(state.profile.premium_until)}.`
-      : 'Paket Gratis. Upgrade untuk membuka AI Agent.';
+      : 'Paket Gratis: 3 jatah AI per hari. Upgrade Premium untuk 30 jatah per hari.'; // samakan dengan LIMIT_FREE/LIMIT_PREMIUM di index.ts
   $('btn-premium').textContent = menunggu ? 'Lihat status' : (aktif ? 'Perpanjang Premium' : 'Upgrade Premium');
   $('card-admin').style.display = state.profile && state.profile.is_admin ? 'grid' : 'none';
 }
@@ -856,6 +857,58 @@ try {
   const tabId = sessionStorage.getItem('satset-tab');
   if (TAB_IDS.includes(tabId)) $(tabId).checked = true;
 } catch (e) {}
+
+// ============================================================
+// PENGINGAT DEADLINE (pop-up saat SATSET terbuka)
+// ============================================================
+const INGAT_JEDA_MS = 3 * 60 * 60 * 1000; // setelah ditutup, jangan muncul lagi selama 3 jam
+const ingatKey = () => `satset-ingat-${state.uid}`;
+
+// Tugas belum selesai yang deadline-nya hari ini, besok, atau sudah lewat
+function tugasMendesak() {
+  const today = startOfToday();
+  return state.tugas
+    .filter(t => !t.done && t.deadline)
+    .map(t => ({ t, diff: Math.round((parseISO(t.deadline) - today) / 86400000) }))
+    .filter(x => x.diff <= 1)
+    .sort((a, b) => a.diff - b.diff);
+}
+const labelIngat = d => d < 0 ? `Lewat ${-d} hari` : (d === 0 ? 'Hari ini' : 'Besok');
+
+// paksa = true: abaikan jeda 3 jam (dipakai tombol "Lihat pengingat sekarang")
+function cekPengingat(paksa = false) {
+  const dlg = $('dlg-ingat');
+  if (!state.uid || dlg.open || document.querySelector('dialog[open]')) return false;
+  const daftar = tugasMendesak();
+  if (!daftar.length) return false;
+  if (!paksa) {
+    let terakhir = 0;
+    try { terakhir = Number(localStorage.getItem(ingatKey())) || 0; } catch (e) {}
+    if (Date.now() - terakhir < INGAT_JEDA_MS) return false;
+  }
+  $('ingat-ket').textContent = `Ada ${daftar.length} tugas yang belum selesai dan hampir deadline:`;
+  $('ingat-list').innerHTML = daftar.map(({ t, diff }) => `
+    <li>
+      <em class="ingat-tag ${diff <= 0 ? 'hot' : ''}">${labelIngat(diff)}</em>
+      <b>${esc(t.judul)}</b>
+      <span>${esc(t.matkul)} · ${esc(t.deadline)}</span>
+    </li>`).join('');
+  dlg.showModal();
+  return true;
+}
+
+$('dlg-ingat').addEventListener('close', () => {
+  try { localStorage.setItem(ingatKey(), String(Date.now())); } catch (e) {}
+});
+$('ingat-x').addEventListener('click', () => $('dlg-ingat').close());
+$('ingat-nanti').addEventListener('click', () => $('dlg-ingat').close());
+$('ingat-lihat').addEventListener('click', () => { $('dlg-ingat').close(); $('t-tugas').click(); });
+$('btn-ingat').addEventListener('click', () => {
+  if (!cekPengingat(true)) toast('Tidak ada tugas yang mendesak 🎉');
+});
+// Selama SATSET terbuka: cek lagi tiap 5 menit dan saat tab kembali dilihat
+setInterval(() => cekPengingat(), 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cekPengingat(); });
 
 // ============================================================
 // MULAI

@@ -221,6 +221,13 @@
           </div>
         </div>
         <div class="card set">
+          <h3>⏰ Pengingat deadline</h3>
+          <p class="note">Saat SATSET dibuka, muncul pop-up untuk tugas yang deadline-nya hari ini, besok, atau sudah lewat. Pop-up hanya muncul ketika SATSET sedang terbuka di browser.</p>
+          <div class="seg">
+            <button type="button" class="btn ghost" id="btn-ingat">Lihat pengingat sekarang</button>
+          </div>
+        </div>
+        <div class="card set">
           <h3>Akun</h3>
           <div class="acc">
             <i id="acc-main-avatar">M</i>
@@ -354,6 +361,17 @@
       <p class="note" id="proof-name"></p>
       <button type="button" class="btn" id="btn-paid" disabled>Konfirmasi pembayaran</button>
       <button type="button" class="btn ghost sm" id="btn-back-pay">← Kembali</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-ingat" class="card dlg">
+    <button type="button" class="dlg-x" id="ingat-x" aria-label="Tutup">✕</button>
+    <h2>⏰ Pengingat deadline</h2>
+    <p class="note" id="ingat-ket"></p>
+    <ul class="ingat-list" id="ingat-list"></ul>
+    <div class="ingat-actions">
+      <button type="button" class="btn" id="ingat-lihat">Lihat tugas</button>
+      <button type="button" class="btn ghost" id="ingat-nanti">Nanti</button>
     </div>
   </dialog>
 
